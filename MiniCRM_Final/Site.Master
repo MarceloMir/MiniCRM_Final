@@ -1,0 +1,201 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site.master.vb" Inherits="MiniCRM_Final.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-CRM · Gestión comercial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #f5f7fb !important;
+        }
+
+        .navbar-crm {
+            background: #17283e !important;
+            box-shadow: 0 3px 12px rgba(0,0,0,.12);
+        }
+
+            .navbar-crm .navbar-brand {
+                font-weight: 700;
+                font-size: 19px;
+                letter-spacing: .3px;
+            }
+
+            .navbar-crm .nav-link {
+                color: #dce5ef !important;
+                font-size: 14px;
+                padding: 10px 13px !important;
+                border-radius: 7px;
+                transition: background .2s;
+            }
+
+                .navbar-crm .nav-link:hover, .navbar-crm .nav-link.active {
+                    background: rgba(255,255,255,.13);
+                    color: #fff !important;
+                }
+
+            .navbar-crm .dropdown-menu {
+                border: 0;
+                border-radius: 10px;
+                padding: 8px;
+                box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            }
+
+            .navbar-crm .dropdown-item {
+                font-size: 14px;
+                padding: 9px 13px;
+                border-radius: 6px;
+            }
+
+                .navbar-crm .dropdown-item:hover, .navbar-crm .dropdown-item.active {
+                    background: #e8f1ff;
+                    color: #0d6efd;
+                }
+
+            .navbar-crm .navbar-text {
+                font-size: 13px;
+                color: #dce5ef;
+            }
+
+        .contenido-crm {
+            max-width: 1450px;
+        }
+
+        @media(max-width:991px) {
+            .navbar-crm .navbar-nav {
+                margin-top: 12px;
+            }
+
+            .navbar-crm .dropdown-menu {
+                background: #223851;
+                box-shadow: none;
+            }
+
+            .navbar-crm .dropdown-item {
+                color: #fff;
+            }
+
+                .navbar-crm .dropdown-item:hover {
+                    background: #34516e;
+                    color: #fff;
+                }
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-crm mb-4">
+            <div class="container-fluid px-4">
+                <asp:HyperLink ID="lnkInicio" runat="server" NavigateUrl="~/Admin/Default.aspx" CssClass="navbar-brand" Text="Mini-CRM" />
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <!-- INICIO -->
+                        <li class="nav-item">
+                            <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/Admin/Default.aspx" CssClass="nav-link" Text="Inicio" />
+                        </li>
+
+                        <!-- ADMINISTRACIÓN -->
+                       <li id="liAdministracion" runat="server" class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="menuAdministracion" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administración</a>
+                            <ul class="dropdown-menu" aria-labelledby="menuAdministracion">
+                                <li>
+                                    <asp:HyperLink ID="lnkUsuarios" runat="server" NavigateUrl="~/Admin/Usuarios.aspx" CssClass="dropdown-item" Text="Usuarios" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkSegmentos" runat="server" NavigateUrl="~/Admin/Segmentos.aspx" CssClass="dropdown-item" Text="Segmentos" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkClientes" runat="server" NavigateUrl="~/Admin/Clientes.aspx" CssClass="dropdown-item" Text="Clientes" /></li>
+                            </ul>
+                        </li>
+
+                        <!-- CATÁLOGOS COMERCIALES -->
+                        <li id="liCatalogos" runat="server" class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="menuCatalogos" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogos</a>
+                            <ul class="dropdown-menu" aria-labelledby="menuCatalogos">
+                                <li>
+                                    <asp:HyperLink ID="lnkProductos" runat="server" NavigateUrl="~/Admin/Productos.aspx" CssClass="dropdown-item" Text="Productos" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkCampanas" runat="server" NavigateUrl="~/Admin/Campanas.aspx" CssClass="dropdown-item" Text="Campañas" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkCampanaProductos" runat="server" NavigateUrl="~/Admin/CampanaProductos.aspx" CssClass="dropdown-item" Text="Productos por campaña" /></li>
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <asp:HyperLink ID="lnkSituaciones" runat="server" NavigateUrl="~/Admin/Situaciones.aspx" CssClass="dropdown-item" Text="Situaciones comerciales" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkAcciones" runat="server" NavigateUrl="~/Admin/Acciones.aspx" CssClass="dropdown-item" Text="Acciones comerciales" /></li>
+                            </ul>
+                        </li>
+
+                        <!-- GESTIÓN COMERCIAL -->
+                        <li id="liGestion" runat="server" class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="menuGestion" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gestión comercial</a>
+                            <ul class="dropdown-menu" aria-labelledby="menuGestion">
+                                <li>
+                                    <asp:HyperLink ID="lnkOportunidades" runat="server" NavigateUrl="~/Admin/Oportunidades.aspx" CssClass="dropdown-item" Text="Oportunidades" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkInteracciones" runat="server" NavigateUrl="~/Admin/Interacciones.aspx" CssClass="dropdown-item" Text="Interacciones comerciales" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkMejoresPracticas" runat="server" NavigateUrl="~/Admin/MejoresPracticas.aspx" CssClass="dropdown-item" Text="Mejores prácticas" /></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkAplicacionesPracticas" runat="server" NavigateUrl="~/Admin/AplicacionesPracticas.aspx" CssClass="dropdown-item" Text="Aplicaciones de prácticas" /></li>
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <asp:HyperLink ID="lnkAnalisisComercial" runat="server" NavigateUrl="~/Admin/AnalisisComercial.aspx" CssClass="dropdown-item" Text="Análisis comercial y reportes" /></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+
+                    <!-- USUARIO / SALIR -->
+                    <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+                        <span class="navbar-text">
+                            <asp:Label ID="lblUsuario" runat="server" />
+                        </span>
+                        <asp:LinkButton ID="lnkSalir" runat="server" CssClass="btn btn-outline-light btn-sm px-3" OnClick="lnkSalir_Click" Text="Salir" CausesValidation="false" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO -->
+        <div class="container-fluid contenido-crm px-4 pb-5 mx-auto">
+            <asp:Panel ID="pnlMensaje" runat="server" Visible="false">
+                <asp:Label ID="lblMensaje" runat="server" />
+            </asp:Panel>
+            <asp:ContentPlaceHolder ID="cph" runat="server" />
+        </div>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var pagina = window.location.pathname.toLowerCase();
+            var enlaces = document.querySelectorAll('.navbar-crm .nav-link[href], .navbar-crm .dropdown-item[href]');
+            enlaces.forEach(function (enlace) {
+                var ruta = new URL(enlace.href, window.location.origin).pathname.toLowerCase();
+                if (ruta === pagina) {
+                    enlace.classList.add('active');
+                    var menu = enlace.closest('.dropdown');
+                    if (menu) {
+                        var principal = menu.querySelector('.dropdown-toggle');
+                        if (principal) principal.classList.add('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
